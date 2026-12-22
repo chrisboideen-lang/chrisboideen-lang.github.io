@@ -1,0 +1,12 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "de.zuhause.rezepte",
+    "sha256_cert_fingerprints": [
+      "63:23:EB:1D:C7:EA:A6:49:15:A8:93:78:CE:6F:77:17:70:7D:CE:E0:95:95:A2:BD:D4:AA:02:AD:8A:DF:53:08",
+      "53:A1:BB:58:C6:38:BC:10:FE:CE:74:5E:F8:3C:A2:F7:4A:6F:34:74:30:F1:C0:A9:5C:D6:E2:B6:3B:1D:9F:76",
+      "50:5E:54:91:BD:31:7B:13:66:EB:F3:A3:15:BC:0E:AD:C5:18:B5:13:50:85:F8:53:EB:8D:BD:BC:F2:23:7B:FE"
+    ]
+  }
+}]
