@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Einladung – Heute dran</title>
+<meta property="og:title" content="Einladung zu „Heute dran“">
+<meta property="og:description" content="Rezepte, Einkaufsliste und Essensplan gemeinsam im Haushalt nutzen.">
+<style>
+:root{--grund:#fff4ea;--karte:#fff;--text:#3b2416;--leise:#7d5640;--akzent:#b53f26;--linie:#f1d6c2}
+@media (prefers-color-scheme:dark){:root{--grund:#1d140f;--karte:#2a1e17;--text:#f5e8da;--leise:#c9a48e;--akzent:#f08a6c;--linie:#46332a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--akzent)}
+.kopf{background:linear-gradient(135deg,#c8462b,#f2a541);color:#fff;padding:1.5rem 1rem 3.5rem;text-align:center}
+.kopf img{width:4.5rem;height:4.5rem;border-radius:1.2rem;box-shadow:0 2px 8px #0003}
+h1{font-size:1.6rem;line-height:1.25;margin:.8rem 0 0}
+main{padding:0 .75rem 2rem;margin-top:-2.2rem}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:1.1rem;padding:1.25rem;margin:0 auto .9rem;max-width:30rem;box-shadow:0 4px 18px #3b241612}
+.knopf{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:2rem;padding:.8rem 1rem;margin:.6rem 0;border:2px solid #b53f26;background:#b53f26;color:#fff}
+.zweit{background:transparent;color:var(--akzent);border-color:var(--akzent)}
+.code{font-size:1.9rem;font-weight:700;letter-spacing:.08em;text-align:center;margin:.3rem 0;user-select:all}
+.leise{color:var(--leise);font-size:.92rem}
+ol{padding-left:1.3rem;margin:.4rem 0}
+footer{text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="kopf"><img src="symbol.png" alt=""><h1>Einladung zu „Heute dran“</h1></div>
+<main>
+<div class="karte" id="mit" hidden>
+<p>Du wurdest in einen Haushalt eingeladen: Rezepte, Einkaufsliste und Essensplan gemeinsam nutzen.</p>
+<a class="knopf" id="oeffnen" href="#">In der App öffnen</a>
+<a class="knopf zweit" href="https://play.google.com/store/apps/details?id=de.zuhause.rezepte">App im Play Store holen</a>
+<p class="leise">App noch nicht installiert? So geht es:</p>
+<ol class="leise"><li>App installieren</li><li>Den Link aus der Nachricht noch einmal antippen</li><li>Mit Google anmelden und mit „Ja“ bestätigen</li></ol>
+</div>
+<div class="karte" id="codekarte" hidden>
+<p class="leise" style="margin:0;text-align:center">Klappt der Link nicht? Diesen Code in der App eingeben:</p>
+<p class="code" id="code"></p>
+</div>
+<div class="karte" id="ohne">
+<p>In diesem Link fehlt der Einladungscode. Lass dir die Einladung noch einmal schicken und tippe den ganzen Link an.</p>
+</div>
+<footer><a href="/rezepte-koppeln/impressum.html">Impressum</a> · <a href="/rezepte-koppeln/datenschutz.html">Datenschutz</a></footer>
+</main>
+<script>
+// Der Code steht hinter dem # und wird deshalb nie an den Server übertragen.
+function zeigen(){
+  var c=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,"");
+  var ok=/^[A-HJ-NP-Z2-9]{8}$/.test(c);
+  document.getElementById("mit").hidden=!ok;
+  document.getElementById("codekarte").hidden=!ok;
+  document.getElementById("ohne").hidden=ok;
+  if(!ok)return;
+  document.getElementById("code").textContent=c.slice(0,4)+"-"+c.slice(4);
+  document.getElementById("oeffnen").href="intent://einladung/"+c+"#Intent;scheme=heutedran;package=de.zuhause.rezepte;S.browser_fallback_url="+
+    encodeURIComponent("https://play.google.com/store/apps/details?id=de.zuhause.rezepte")+";end";
+}
+addEventListener("hashchange",zeigen);zeigen();
+</script>
+</body>
+</html>
